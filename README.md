@@ -47,6 +47,15 @@ STYX-LAB is supported through fiscal sponsorship by [Hack Club Bank (HCB)](https
   </a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/raxwqx/STYX-LAB" title="Open STYX-LAB on GitHub">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/raxwqx/raxwqx/main/assets/styxlab-card-dark.svg">
+      <img src="https://raw.githubusercontent.com/raxwqx/raxwqx/main/assets/styxlab-card-light.svg" alt="STYX-LAB — HTTP security headers lab. Opens the repository." width="100%">
+    </picture>
+  </a>
+</p>
+
 ---
 
 ## my favorite tools 🎖️
@@ -61,7 +70,7 @@ STYX-LAB is supported through fiscal sponsorship by [Hack Club Bank (HCB)](https
 | **[ORBIT](https://github.com/raxwqx/ORBIT)** | DNS and network intelligence | Go |
 | **[STYX-RECON](https://github.com/raxwqx/STYX-RECON)** | Passive DNS reconnaissance | Python |
 | **[NEXUS](https://github.com/raxwqx/NEXUS)** | Lightweight TCP port scanner | Python |
-| **[STYX-LAB](https://github.com/raxwqx/STYX-LAB)** | Structured security learning lab | Python / Documentation |
+| **[STYX-LAB](https://github.com/raxwqx/STYX-LAB)** | Local-first HTTP security headers lab with graded findings | Python |
 
 ## Technical Stack
 

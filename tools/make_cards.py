@@ -23,12 +23,12 @@ THEMES = {
         "border": "#d0d7de",
         "index": "#8c959f",
         "path": "#8c959f",
-        "name": {"argent": "#1f2328", "noxtrace": "#0969da"},
+        "name": {"argent": "#1f2328", "noxtrace": "#0969da", "styxlab": "#14243a"},
         "role": "#57606a",
         "body": "#57606a",
         "art": "#8c959f",
         "art_dim": "#afb8c1",
-        "accent": {"argent": "#57606a", "noxtrace": "#0969da"},
+        "accent": {"argent": "#57606a", "noxtrace": "#0969da", "styxlab": "#1f3a5f"},
         "tip": "#8c959f",
         "shadow": "#1f2328",
         "shadow_opacity": "0.10",
@@ -38,12 +38,12 @@ THEMES = {
         "border": "#30363d",
         "index": "#6e7681",
         "path": "#6e7681",
-        "name": {"argent": "#e6edf3", "noxtrace": "#79b8ff"},
+        "name": {"argent": "#e6edf3", "noxtrace": "#79b8ff", "styxlab": "#f2e8d5"},
         "role": "#8b949e",
         "body": "#8b949e",
         "art": "#6e7681",
         "art_dim": "#484f58",
-        "accent": {"argent": "#c9d1d9", "noxtrace": "#58a6ff"},
+        "accent": {"argent": "#c9d1d9", "noxtrace": "#58a6ff", "styxlab": "#f2e8d5"},
         "tip": "#6e7681",
         "shadow": "#000000",
         "shadow_opacity": "0.55",
@@ -72,6 +72,17 @@ PROJECTS = [
                        "investigation in one workflow.",
         "tags": ["Python", "Go", "Rust", "C"],
         "art": "radar",
+    },
+    {
+        "key": "styxlab",
+        "index": "03",
+        "name": "STYX-LAB",
+        "path": "raxwqx/STYX-LAB",
+        "role": "HTTP SECURITY HEADERS LAB",
+        "description": "Serves one page under three profiles, grades every header value by "
+                       "severity, and writes JSON and Markdown evidence.",
+        "tags": ["Python 3.11+", "Zero deps", "51 tests", "Loopback only"],
+        "art": "headers",
     },
 ]
 
@@ -120,9 +131,48 @@ def radar(accent: str) -> str:
     return rings + sweep + dots
 
 
+FINDINGS = [
+    ("Content-Security-Policy", "HIGH"),
+    ("X-Frame-Options", "MEDIUM"),
+    ("X-Content-Type-Options", "LOW"),
+]
+
+
+def headers(t: dict, accent: str) -> str:
+    rows = []
+    for i, (header, severity) in enumerate(FINDINGS):
+        y = 112 + i * 34
+        width = 26 + len(severity) * 8
+        x = 1148 - width
+        rows.append(
+            f'<text x="852" y="{y}" font-family="{MONO}" font-size="13" '
+            f'fill="{t["art"]}">{header}</text>'
+        )
+        rows.append(
+            f'<rect x="{x}" y="{y - 13}" width="{width}" height="19" rx="4" '
+            f'fill="{accent}" fill-opacity="0.08" stroke="{accent}" '
+            f'stroke-opacity="0.45"/>'
+        )
+        rows.append(
+            f'<text x="{x + width / 2}" y="{y + 1}" text-anchor="middle" '
+            f'font-family="{MONO}" font-size="10" letter-spacing="1" '
+            f'fill="{accent}">{severity}</text>'
+        )
+    rows.append(
+        f'<text x="852" y="214" font-family="{MONO}" font-size="10" '
+        f'letter-spacing="2" fill="{t["art_dim"]}">9 CHECKS &#183; 8 FINDINGS</text>'
+    )
+    return "\n            ".join(rows)
+
+
 def card(p: dict, t: dict) -> str:
     accent = t["accent"][p["key"]]
-    art = hexdump(t) if p["art"] == "hexdump" else radar(accent)
+    if p["art"] == "hexdump":
+        art = hexdump(t)
+    elif p["art"] == "radar":
+        art = radar(accent)
+    else:
+        art = headers(t, accent)
     lines = textwrap.wrap(p["description"], width=62)
     desc = "\n            ".join(
         f'<text x="52" y="{236 + i * 26}" font-family="{MONO}" font-size="20" '
